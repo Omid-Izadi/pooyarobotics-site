@@ -144,11 +144,12 @@
     show();
     // Thirty steps a second is plenty under film grain. For the first moments it runs ahead, so the
     // page does not open on empty air.
+    K.note('smoke', 'on the processor, ' + NX + ' by ' + NY + ' cells');
     K.frame(document.body, function (t, dt) {
-      var n = 0;
+      var n = 0, beat = K.light ? 1 / 15 : 1 / 30;      // a device that cannot keep up gets half as many steps
       owed += dt;
-      if (owed < 1 / 30) return;
-      owed = Math.min(owed - 1 / 30, 1 / 30);
+      if (owed < beat) return;
+      owed = Math.min(owed - beat, beat);
       for (n = age < 3 ? 3 : 1; n > 0; n--) { step(age + 20, 1 / 30); age += 1 / 30; }
       draw();
     });
@@ -302,10 +303,14 @@
             var fresh = canvas.cloneNode(false);
             if (canvas.parentNode) { canvas.parentNode.replaceChild(fresh, canvas); cpu(fresh); }
           }
+          K.note('smoke', 'on the graphics card, ' + NX + ' by ' + NY + ' cells');
+          var skip = false, late = 0;
           K.frame(document.body, function (t, dt) {
             if (dead) return;
+            // a device that cannot keep up steps the smoke every other frame
+            if (K.light && (skip = !skip)) { late = dt; return; }
             try {
-              dt = Math.min(dt, 1 / 30);
+              dt = Math.min(dt + late, 1 / 30); late = 0;
               tell(age, dt); age += dt;
               var e = device.createCommandEncoder();
               step(e);

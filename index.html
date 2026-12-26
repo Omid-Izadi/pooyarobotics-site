@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Vazirmatn:wght@100..900&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="data:,">
 </head>
 <body data-over="ink" data-film="on" data-signup="off">
 
@@ -21,16 +22,19 @@
     <svg class="seal" data-seal="menu" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="seal-turn"><path class="seal-left" d="M108,10.66A110,110 0 0 0 108,229.34z"/><path class="seal-right" d="M132,10.66A110,110 0 0 1 132,229.34V128.75A48,48 0 1 0 132,43.37z"/><ellipse class="seal-eye" cx="153.94" cy="86.06" rx="22" ry="22"/></g></svg>
   </button>
   <ul id="menu">
-    <li style="--i:0"><a href="#before" data-fa="داستان">Story</a></li>
-    <li style="--i:1"><a href="#haptics" data-fa="هپتیک">Haptics</a></li>
-    <li style="--i:2"><a href="#robotics" data-fa="رباتیک">Robotics</a></li>
+    <li style="--i:0"><a href="#build" data-fa="ربات‌ها">Robots</a></li>
+    <li style="--i:1"><a href="#world" data-fa="آینده">Future</a></li>
+    <li style="--i:2"><a href="#hands" data-fa="داستان">Story</a></li>
     <li class="to-film" style="--i:3"><a href="#film" data-fa="فیلم">Film</a></li>
   </ul>
 </nav>
 
-<div class="tabs lang" id="lang" role="group" aria-label="Language">
-  <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
-  <button type="button" data-lang="fa" lang="fa" aria-pressed="false">فارسی</button>
+<div class="bar-end" id="bar-end">
+  <button type="button" class="sound" id="sound" aria-pressed="false" data-fa="صدا">Sound</button>
+  <div class="tabs" id="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="fa" lang="fa" aria-pressed="false">فارسی</button>
+  </div>
 </div>
 
 <div class="rail" id="rail" aria-hidden="true"></div>
@@ -43,6 +47,7 @@
   </div>
   <div class="hero-copy">
     <h1 data-fa="آزمایشگاه رباتیک پویا">The dynamic robotics lab</h1>
+    <p class="hero-line" data-fa="ربات‌های همه‌منظوره می‌سازیم که با یکدیگر و با انسان ارتباط برقرار می‌کنند">We build general purpose robots that communicate with each other and with people</p>
     <div class="hero-acts">
       <a class="btn to-film" href="#film" data-pal><span data-fa="فیلم را ببینید">Watch the film</span></a>
       <a class="more to-notify" href="#notify" data-fa="در تماس بمانیم">Stay in contact</a>
@@ -51,70 +56,38 @@
   <div class="city" id="city" role="img" aria-label="A field of blocks where small robots build the name Pooya in square Kufic script" data-fa-label="زمینی از بلوک‌ها که ربات‌های کوچک نام پویا را با خط کوفی بنایی روی آن می‌سازند"></div>
 </section>
 
-<section id="before" data-tone="accent" data-stop>
-  <h2 class="sr" data-fa="پیش از ما">What came before us</h2>
-  <div class="tale" id="tale" data-scene="1">
-  <div class="tale-pin">
-  <div class="poster" id="poster">
-    <button type="button" class="poster-line" data-line-en="Twenty-five centuries ago, we put our names in stone." data-line-fa="بیست‌وپنج قرن پیش، ناممان را بر سنگ نوشتیم." data-word-fa="سنگ">Stone</button>
-    <button type="button" class="poster-line" data-line-en="We laid iron through the mountains." data-line-fa="از دل کوه، راه آهن گذراندیم." data-word-fa="آهن">Iron</button>
-    <button type="button" class="poster-line" data-line-en="We lifted what the world called too heavy." data-line-fa="باری را برداشتیم که جهان می‌گفت سنگین است." data-word-fa="بار">Weight</button>
-    <button type="button" class="poster-line" data-line-en="And when the night came, we made our own light." data-line-fa="و شب که رسید، خودمان روشنش کردیم." data-word-fa="نور">Light</button>
+<section id="build" class="beat" data-tone="bone" data-stop>
+  <div class="beat-copy">
+    <h2 data-fa="آنچه می‌سازیم">What we build</h2>
+    <p data-fa="ربات‌هایی که با یکدیگر و با ما ارتباط برقرار می‌کنند. یک نفر دستش را تکان می‌دهد، رباتی آن را به ربات دیگر می‌رساند و آن ربات به کسی در دوردست نشانش می‌دهد.">Robots that communicate with each other, and with us. One person moves a hand, a robot carries it to another robot, and that robot shows it to someone far away.</p>
   </div>
-  <div class="poster-said">
-    <p id="said-en"></p>
-    <p id="said-fa" class="fa" lang="fa" dir="rtl"></p>
-  </div>
-  </div>
+  <div class="stage" data-piece="link-chain" data-ground="light" role="img" aria-label="Two people stand far apart, each beside a robot. What one person does with a hand runs along the wire, and the robot beside the other person shows it. The other person answers the same way" data-fa-label="دو نفر دور از هم ایستاده‌اند و کنار هر کدام یک ربات است. حرکت دست یکی از راه سیم می‌رود و رباتِ کنار نفر دیگر آن را نشان می‌دهد. نفر دیگر هم به همین شکل پاسخ می‌دهد"></div>
+</section>
+
+<section id="world" data-tone="accent" data-stop>
+  <div class="grow" id="grow-scene" data-scene="1">
+    <div class="grow-pin beat">
+      <div class="beat-copy says">
+        <h2 data-fa="جهانی که در نظر داریم">The world we picture</h2>
+        <p data-at="0" data-fa="کاری که به دست نیاز دارد دیگر به حضور شما نیاز ندارد. شما حرکت می‌کنید و رباتی آن سوی شهر یا آن سوی دریا با شما حرکت می‌کند.">Work that needs hands no longer needs you in the room. You move, and a robot across the city or across the sea moves with you.</p>
+        <p data-at="0.36" data-fa="ربات‌ها آنچه یاد می‌گیرند به هم می‌رسانند. آنچه یکی صبح می‌فهمد، بقیه تا ظهر می‌دانند.">Robots pass on what they learn. What one works out in the morning, the others know by noon.</p>
+        <p data-at="0.66" data-fa="یک گونه ربات هزار گونه کار می‌کند: در خانه، سر کار و هر جا که برای انسان امن نیست.">One kind of robot does a thousand kinds of work: at home, at work, and where it is not safe for a person to go.</p>
+      </div>
+      <div class="stage" data-piece="scene-grow" data-ground="accent" role="img" aria-label="The parts of a robot lie on the floor. As the page scrolls they hop into place one by one, from the feet up, and the eye lights when the head is on" data-fa-label="تکه‌های یک ربات روی زمین چیده شده‌اند. با پایین رفتن صفحه یکی‌یکی از پا به بالا سر جایشان می‌پرند و با نشستن سر، چشم ربات روشن می‌شود"></div>
+    </div>
   </div>
 </section>
 
 <section id="hands" data-tone="ink" data-stop>
   <div class="reel" id="reel" data-scene="1.15">
-    <div class="reel-pin">
-      <h2 data-fa="ایران، حدود ۱۳۳۶">Iran, about 1957</h2>
-      <div class="reel-box"><canvas id="reel-film" role="img" aria-label="Newsreel film of a mechanical claw that tilts a flask and lowers it to a bench"></canvas></div>
-      <div class="reel-said">
-        <p data-fa="به آن‌ها می‌گفتند دستان سحرآمیز">They were called the magic hands</p>
+    <div class="reel-pin beat">
+      <div class="beat-copy">
+        <h2 data-fa="ایران، حدود ۱۳۳۶">Iran, about 1957</h2>
+        <p data-fa="کسی دو دسته را حرکت می‌دهد و یک جفت دست فولادی ظرفی را کج می‌کند و روی میز می‌گذارد. به آن‌ها می‌گفتند دستان سحرآمیز. هرگز فراموششان نکردیم. حالا نوبت ماست.">A person works two grips, and a pair of steel hands tilts a flask and sets it down. They were called the magic hands. We never forgot them. Now it is our turn.</p>
       </div>
+      <div class="reel-box"><canvas id="reel-film" role="img" aria-label="Newsreel film of a mechanical claw that tilts a flask and lowers it to a bench" data-fa-label="فیلم خبری از چنگکی مکانیکی که ظرفی را کج می‌کند و روی میز می‌گذارد"></canvas></div>
     </div>
   </div>
-  <div class="hands-after" data-stop>
-    <div class="dust" id="dust" role="img" aria-label="The magic hands, written in Persian"></div>
-    <div class="hands-cols">
-      <video class="operator" id="operator" data-tilt src="media/operator.mp4" muted loop playsinline preload="metadata" aria-label="Newsreel film of a person working the grips that steer the arms"></video>
-      <h3 data-fa="هرگز فراموششان نکردیم">We never forgot them</h3>
-    </div>
-  </div>
-</section>
-
-<section id="turn" data-tone="ground" data-stop>
-  <div class="turn" id="turn-scene" data-scene="1">
-    <div class="turn-pin">
-      <div class="turn-head">
-        <h2 data-fa="حالا نوبت ماست">Now it is our turn</h2>
-        <span class="fa-display" lang="fa" dir="rtl" data-swap="Now it is our turn">حالا نوبت ماست</span>
-      </div>
-      <div class="turn-seal">
-        <svg class="seal" data-seal="scroll" viewBox="0 0 240 240" role="img" aria-label="The Pooya mark, a letter P that turns into a robot head" data-fa-label="نشان پویا، حرف P که به سر یک ربات بدل می‌شود"><g class="seal-turn"><path class="seal-left" d="M108,10.66A110,110 0 0 0 108,229.34z"/><path class="seal-right" d="M132,10.66A110,110 0 0 1 132,229.34V128.75A48,48 0 1 0 132,43.37z"/><ellipse class="seal-eye" cx="153.94" cy="86.06" rx="22" ry="22"/></g></svg>
-      </div>
-    </div>
-  </div>
-  <div class="crowd" id="crowd" data-stop="0.19" role="img" aria-label="A wall of Pooya marks. Each one wakes, turns into a robot head and watches the pointer as it passes" data-fa-label="دیواری از نشان‌های پویا. هر کدام با نزدیک شدن نشانگر بیدار می‌شود، به سر ربات بدل می‌شود و آن را دنبال می‌کند"></div>
-</section>
-
-<section id="haptics" data-tone="ink" data-stop>
-  <div class="haptic" id="haptic-scene" data-scene="0.9">
-    <div class="haptic-pin">
-      <h2 data-fa="رباتیک هپتیک">Haptic robotics</h2>
-      <div class="haptic-stage" id="haptic" role="img" aria-label="A person in a sensor suit walks in at one side and plugs a cable into the cap on their head. Far away on the other side a lifeless robot wakes and moves as they move: it waves and lifts a block. A second person walks up to it, and the two people greet each other and pass the block through the robot" data-fa-label="فردی با لباس حسگردار از یک سو وارد می‌شود و کابلی را به کلاه روی سرش وصل می‌کند. در دوردست، در سوی دیگر، رباتی بی‌جان بیدار می‌شود و مانند او حرکت می‌کند: دست تکان می‌دهد و بلوکی را برمی‌دارد. نفر دومی به ربات نزدیک می‌شود و آن دو از راه ربات به هم سلام می‌کنند و بلوک را دست‌به‌دست می‌کنند"></div>
-    </div>
-  </div>
-</section>
-
-<section id="robotics" data-tone="bone" data-stop>
-  <h2 data-fa="رباتیک همه‌منظوره">General robotics</h2>
-  <div class="arm" id="arm" role="img" aria-label="A robot arm that follows the pointer, stacks blocks, throws one up and catches it, and never passes through a block or itself" data-fa-label="بازوی رباتی که نشانگر را دنبال می‌کند، بلوک‌ها را روی هم می‌چیند، یکی را به هوا می‌اندازد و می‌گیرد و هرگز از میان بلوک‌ها یا خودش رد نمی‌شود"></div>
 </section>
 
 <section id="film" data-tone="ink" data-stop>
@@ -164,18 +137,16 @@
 
 <script src="js/kit.js"></script>
 <script src="js/lang.js"></script>
+<script src="js/sound.js"></script>
 <script src="js/scroll.js"></script>
-<script src="js/theme.js"></script>
 <script src="js/smoke.js"></script>
 <script src="js/grain.js"></script>
 <script src="js/seal.js"></script>
-<script src="js/crowd.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/city.js"></script>
-<script src="js/poster.js"></script>
 <script src="js/hands.js"></script>
-<script src="js/haptics.js"></script>
-<script src="js/arm.js"></script>
+<script src="js/board.js"></script>
+<script src="js/stage.js"></script>
 <script src="js/film.js"></script>
 <script src="js/notify.js"></script>
 <script src="js/rail.js"></script>

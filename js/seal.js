@@ -196,11 +196,11 @@
     var svg = K.sealSvg('pal'), it;
     btn.insertBefore(svg, btn.firstChild);
     it = K.watch(svg, function () { return Math.max(170, btn.offsetWidth * 0.9); }, btn);
-    btn.addEventListener('pointerdown', function () { it.mind.winkNow(); });
+    btn.addEventListener('pointerdown', function () { it.mind.winkNow(); K.cue('tick'); });
   });
 
   [].forEach.call(document.querySelectorAll('[data-seal="scroll"]'), function (svg) {
-    var s = new Seal(svg), mind = new Mind(), scene = document.getElementById('turn-scene');
+    var s = new Seal(svg), mind = new Mind(), scene = document.getElementById('turn-scene'), notch = -1, up = null;
     if (!scene) return;
     K.frame(scene, function (t, dt) {
       var calm = K.calm(), p = K.progress(scene), r = svg.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, w = Math.max(1, r.width);
@@ -209,6 +209,13 @@
       var sees = !calm && want > 0.5 && K.sees(x, y, w * 1.4, svg);
       mind.step(dt, sees, (K.mouse.x - x) / (w * 0.7), (K.mouse.y - y) / (w * 0.7));
       s.turn = calm ? want : ease(s.turn, want, 12, dt);
+      // it turns with the sound of a wheel, one tooth at a time, and the head says so when it wakes or sleeps
+      if (!calm) {
+        var tooth = Math.round(s.turn * 9), awake = want > 0.5;
+        if (notch >= 0 && tooth !== notch) K.cue('ratchet', { rate: 0.85 + s.turn * 0.4 });
+        if (up !== null && awake !== up) K.cue(awake ? 'wake' : 'sleep');
+        notch = tooth; up = awake;
+      }
       // with a mouse the eye follows it; without one it slides across as the page moves on
       s.look = mind.state ? mind.look : ease(s.look, want < 0.5 && !calm ? -1 : K.lerp(-0.9, 0.9, K.span(p, 0.4, 0.74)), 9, dt);
       s.pitch = mind.pitch; s.tilt = mind.tilt * 0.5; s.blink = mind.blink;

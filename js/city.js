@@ -243,7 +243,7 @@
         rel = rise - b.v;
         if (rel > 0) {
           b.v = Math.min(rel < 3.5 * S ? rise : rise + rel * 0.35, Math.sqrt(2 * pull * Math.max(0, room - b.air)));
-          if (rel > 9 * S) bubble.pop = 1;
+          if (rel > 9 * S) { bubble.pop = 1; K.cue('pop'); }
         }
       }
       if (b.air > 0 || b.v > 0) {

@@ -51,7 +51,7 @@
   /* The companion: a small mark that follows the pointer, a little late. Its dot goes red over anything
      that can be pressed. It steps aside over the drawings the pointer steers, the menu, the playing film
      and the sign-up field, where the large mark is already watching. */
-  var AWAY = '.city, .arm, #nav, .themes, .tabs, .rail, form', svg = K.sealSvg('tail'), seal = new K.Seal(svg);
+  var AWAY = '.city, .stage, #nav, .bar-end, .tabs, .rail, form', svg = K.sealSvg('tail'), seal = new K.Seal(svg);
   var x = -100, y = -100, size = 0, turn = 0, look = 0, pitch = 0, placed = false, tone = '';
   document.body.appendChild(svg);
   K.frame(document.body, function (t, dt) {

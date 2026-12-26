@@ -12,8 +12,27 @@
   // true when the visitor asked their system for less motion
   K.calm = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
 
-  // Colours. Ink and bone never change. The other two belong to the theme, and theme.js lets the
-  // visitor swap them. Every drawing reads K.paint, so one change recolours the whole page.
+  // Sound. A piece asks for a sound by name, and sound.js decides whether anything is heard. Until
+  // that file has loaded, or where a browser has no sound, asking does nothing.
+  K.cue = function () {};
+  // Tell when a number that follows the scroll passes one of a list of marks, going up or coming back.
+  // state is an object the caller keeps; a mark is [value, ...]; f gets the mark and whether it went up.
+  K.passed = function (state, v, marks, f) {
+    var was = state.v, i, m;
+    state.v = v;
+    if (was === undefined || was === v) return;
+    for (i = 0; i < marks.length; i++) { m = marks[i][0]; if ((was < m && v >= m) || (was >= m && v < m)) f(marks[i], v > was); }
+  };
+
+  // What the page knows about itself, for the readout at the end of this file.
+  K.notes = {};
+  K.note = function (k, v) { K.notes[k] = v; };
+  var wrong = [];
+  function trouble(line) { wrong.push(String(line).slice(0, 160)); if (wrong.length > 10) wrong.shift(); }
+
+  // Colours. Ink and bone never change. The other two belong to the theme. The page is set in the
+  // first one, Firuzeh; the row of swatches that tried the others came out on 26 December 2026, and
+  // the list stays for the day one is wanted again. Every drawing reads K.paint.
   // live is the one red: the dot of the mark turns it while the pointer is near, and nothing else does.
   var LIVE = '#E0452E';
   K.paint = { ink: '#0A0A0B', bone: '#EFEBE2', ground: '#0E5A5C', accent: '#35BDB2', live: LIVE };
@@ -82,7 +101,7 @@
       buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) === name ? 'true' : 'false'); });
       place();
     }
-    buttons.forEach(function (b) { b.addEventListener('click', function () { var name = b.getAttribute(attr); set(name); onPick(name); }); });
+    buttons.forEach(function (b) { b.addEventListener('click', function () { var name = b.getAttribute(attr); set(name); onPick(name); K.cue('tick'); }); });
     window.addEventListener('resize', place);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     place();
@@ -131,13 +150,18 @@
   };
 
   // Run fn(t, dt) on every frame while el is on screen. One loop serves the whole page.
-  var live = [], last = 0, started = false;
+  // It also keeps a slow average of how long a frame takes. On a device that cannot keep up, K.light
+  // turns true and stays true, and the smoke behind the page then does half the work.
+  var live = [], last = 0, started = false, load = 0.016, since = 0;
+  K.light = false;
   function tick(now) {
     var t = now / 1000, dt = Math.min(0.05, last ? t - last : 0.016);
     last = t;
+    load += (dt - load) * 0.04; since += dt;
+    if (!K.light && since > 4 && load > 0.026) K.light = true;
     // one piece failing must not stop the others
     for (var i = 0; i < live.length; i++) if (live[i].on && !live[i].dead) {
-      try { live[i].fn(t, dt); } catch (e) { live[i].dead = true; if (window.console) console.error(e); }
+      try { live[i].fn(t, dt); } catch (e) { live[i].dead = true; trouble('a piece stopped: ' + (e && e.message)); if (window.console) console.error(e); }
     }
     requestAnimationFrame(tick);
   }
@@ -151,11 +175,20 @@
     return it;
   };
 
+  // The height of the screen as a pinned scene sees it. On a phone the address bar slides away while
+  // the page scrolls and the window grows with it; a scene is pinned at the smaller height, so that is
+  // the one to measure with, or the scene would jump each time the bar moves.
+  var rule = document.createElement('div'), tall = 0;
+  rule.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+  function stand() { tall = rule.offsetHeight || 0; }
+  if (document.body) { document.body.appendChild(rule); stand(); window.addEventListener('resize', stand); }
+  K.vh = function () { return tall || window.innerHeight; };
+
   // How far the page has scrolled through a tall section: 0 when its top reaches the top of the
   // screen, 1 when its bottom reaches the bottom.
   K.progress = function (el) {
-    var r = el.getBoundingClientRect(), room = r.height - window.innerHeight;
-    return room > 0 ? K.clamp(-r.top / room, 0, 1) : (r.top < window.innerHeight * 0.5 ? 1 : 0);
+    var r = el.getBoundingClientRect(), vh = K.vh(), room = r.height - vh;
+    return room > 0 ? K.clamp(-r.top / room, 0, 1) : (r.top < vh * 0.5 ? 1 : 0);
   };
 
   // Wait for web fonts before measuring or drawing type. Each entry is [css font, sample text].
@@ -177,4 +210,26 @@
     var k = Math.min(o.w * o.fill / wide, o.h * o.fillH / tall);
     return { font: o.weight + ' ' + (100 * k).toFixed(2) + 'px ' + o.family, x: o.w / 2 + (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) * k / 2, y: o.h / 2 + (up - down) * k / 2 };
   };
+
+  // A readout for checking the page in a browser. Add ?debug to the address and a small box lists the
+  // size of the screen, how fast the page draws, what the smoke and the sound are doing, and anything
+  // that failed to load or stopped. Without ?debug nothing is shown.
+  window.addEventListener('error', function (e) {
+    var el = e.target, src = el && el !== window && (el.currentSrc || el.src || el.href);
+    trouble(src ? 'did not load: ' + String(src).split('/').pop() : (e.message || 'error') + (e.filename ? ' in ' + e.filename.split('/').pop() + ':' + e.lineno : ''));
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) { trouble('promise: ' + (e.reason && e.reason.message || e.reason)); });
+  if (/[?&]debug\b/.test(window.location.search) && document.body) {
+    var box = document.createElement('pre');
+    box.className = 'debug';
+    box.setAttribute('dir', 'ltr');
+    document.body.appendChild(box);
+    window.setInterval(function () {
+      var lines = ['screen ' + window.innerWidth + ' x ' + window.innerHeight + ', pinned height ' + K.vh() + ', pixels x' + (window.devicePixelRatio || 1),
+        'language ' + K.lang + ', frames a second ' + Math.round(1 / load) + (K.light ? ', light mode' : '') + ', page at ' + Math.round(window.scrollY)];
+      Object.keys(K.notes).forEach(function (k) { lines.push(k + ': ' + K.notes[k]); });
+      lines.push(wrong.length ? 'trouble: ' + wrong.join(' | ') : 'no trouble seen');
+      box.textContent = lines.join('\n');
+    }, 500);
+  }
 })();

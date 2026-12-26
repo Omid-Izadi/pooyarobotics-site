@@ -110,7 +110,7 @@
       next = K.clamp(target + dy, cur - leash, cur + leash);
       if (dy > 0) for (i = 0; i < gates.length; i++) {
         g = gates[i];
-        if (target < g - 2 && next >= g - 2) { next = g; wall = now; break; }
+        if (target < g - 2 && next >= g - 2) { next = g; wall = now; K.cue('wall'); break; }
       }
       target = K.clamp(next, 0, most);
       run();

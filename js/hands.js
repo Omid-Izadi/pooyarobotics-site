@@ -27,6 +27,7 @@
       var tick = !calm && t > due;
       if (!loaded || !g || (f === shown && !tick)) return;
       if (tick) { due = t + 1 / 12; weave = [(Math.random() - 0.5) * 1.6, (Math.random() - 0.5) * 1.2]; flicker = Math.random() * 0.07; }
+      if (f !== shown && shown >= 0) K.cue('reel');      // the gate clicks once for each new frame
       shown = f;
       // the whole frame, as large as fits the box, in the middle of it and never stretched
       var c = g.ctx, k = Math.min(g.w / FW, g.h / FH), dw = Math.round(FW * k), dh = Math.round(FH * k), x0 = Math.round((g.w - dw) / 2), y0 = Math.round((g.h - dh) / 2);
