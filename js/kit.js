@@ -53,6 +53,17 @@
     m.x = e.clientX; m.y = e.clientY; m.here = true; m.moved = performance.now(); m.over = e.target;
   }, { passive: true });
   document.addEventListener('pointerout', function (e) { if (!e.relatedTarget) K.mouse.here = false; });
+  // When the page moves under a resting mouse, something else is under it: look again, once a frame.
+  var looked = false;
+  window.addEventListener('scroll', function () {
+    if (looked || !K.mouse.here || !document.elementFromPoint) return;
+    looked = true;
+    window.requestAnimationFrame(function () {
+      looked = false;
+      var el = K.mouse.here ? document.elementFromPoint(K.mouse.x, K.mouse.y) : null;
+      if (el) K.mouse.over = el;
+    });
+  }, { passive: true });
   window.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') K.mouse.here = false; }, { passive: true });
 
   // Two words to pick between, with a line that slides under the picked one. Each button names its

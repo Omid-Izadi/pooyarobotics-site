@@ -101,6 +101,12 @@ body[data-over="ground"] { --under: var(--ground); }
 .lang { position: fixed; z-index: 22; top: calc(var(--top) + (var(--seal) - 38px) / 2); right: var(--pad); color: var(--over); transition: color 200ms; }
 [dir="rtl"] .lang { right: auto; left: var(--pad); }
 
+/* The rail: how far down the page you are, with a bar for every stop. rail.js draws it. It lives in the
+   side margin, so it shows only where that margin is wide enough to hold it. */
+.rail { position: fixed; z-index: 21; top: 24vh; height: 52vh; width: 40px; inset-inline-end: calc((var(--pad) - 40px) / 2); cursor: pointer; display: none; }
+.rail canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (min-width: 1200px) and (hover: hover) { .rail { display: block; } }
+
 /* The small mark that trails the pointer. touch.js moves it. */
 .tail { position: fixed; z-index: 28; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; pointer-events: none; color: var(--bone); transform: scale(0); }
 .tail[data-on="accent"], .tail[data-on="bone"] { color: var(--ink); }
@@ -119,7 +125,7 @@ body[data-over="ground"] { --under: var(--ground); }
    With it the page stops on the poster, and the scroll wheel moves through the four words. */
 #before { padding: 0; }
 .tale-pin { padding: clamp(96px, 10vw, 150px) var(--pad) clamp(64px, 9vw, 140px); }
-.tale.live { height: 340vh; }
+.tale.live { height: 400vh; }
 .tale.live .tale-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: clamp(84px, 11vh, 120px) var(--pad) clamp(20px, 4vh, 48px); overflow: hidden; }
 .tale.live .poster.live { height: 100%; min-height: 0; }
 .poster-line { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; text-align: start; font-family: var(--latin); font-weight: 900; font-size: clamp(64px, 14vw, 220px); line-height: 1; }
@@ -148,7 +154,7 @@ body[data-over="ground"] { --under: var(--ground); }
 
 /* Our turn. The mark turns from P to head as the page scrolls. seal.js drives it. */
 #turn { padding: 0; }
-.turn { height: 260vh; }
+.turn { height: 380vh; }
 .turn-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(16px, 3vh, 32px); padding: clamp(84px, 11vh, 120px) var(--pad) clamp(28px, 6vh, 64px); overflow: hidden; }
 .turn-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 40px; }
 .turn-head .fa-display { font-size: clamp(40px, 5.4vw, 92px); line-height: 1.1; }
